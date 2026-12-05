@@ -22,7 +22,8 @@ if test "$PHP_FONTCONFIG" != "no"; then
   PHP_SUBST([FONTCONFIG_SHARED_LIBADD])
 
   PHP_NEW_EXTENSION([fontconfig],
-    [src/fontconfig.c src/runtime.c src/FcPattern.c src/FcConfig.c],
+    [src/fontconfig.c src/runtime.c src/FcPattern.c src/FcConfig.c src/FcStr.c src/FcCache.c src/FcFreeType.c],
     [$ext_shared],, [-DZEND_ENABLE_STATIC_TSRMLS_CACHE=1 -Wall -Wextra])
   PHP_ADD_BUILD_DIR([$ext_builddir/src])
+  PHP_ADD_EXTENSION_DEP(fontconfig, freetype, true)
 fi

@@ -8,11 +8,11 @@ okf_version: "0.2"
 
 # API
 
-* [Bindings](api/bindings.md) — Functions, handles and constants by stub.
+* [Bindings](api/bindings.md) — 227 of 232 functions, classes and constants by stub, and the five variadic calls not bound.
 
 # Architecture
 
-* [Handles](architecture/handles.md) — Identity table, ownership of sets, patterns and charsets, and the NULL refusals.
+* [Handles](architecture/handles.md) — Identity table, references, ownership of sets, patterns and their children, the records copied in and out, and the eight refusal sites.
 
 # Runbooks
 

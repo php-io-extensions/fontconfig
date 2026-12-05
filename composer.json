@@ -1,7 +1,7 @@
 {
     "name": "php-io-extensions/fontconfig",
     "type": "php-ext",
-    "description": "1:1 PHP bindings of fontconfig: configuration, patterns, font matching and sorting, and character sets",
+    "description": "1:1 PHP bindings of fontconfig: configuration, patterns, font matching, sorting and listing, character and language sets, caches, and the fcfreetype calls over ext-freetype faces when it is loaded",
     "keywords": [
         "fontconfig",
         "font",

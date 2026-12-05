@@ -82,6 +82,46 @@ function fcChild(string $code, ?string $siteOff = null): array
 }
 
 /**
+ * Writes a TrueType font of one glyph, a triangle for 'A', with no name table, to $path; fontconfig names
+ * its family after the file. The file is removed at shutdown.
+ */
+function outlineFont(string $path): string
+{
+    $glyph = pack('n5', 1, 0, 0, 500, 500).pack('n2', 2, 0)."\x01\x01\x01".pack('n3', 0, 500, -250 & 0xFFFF).pack('n3', 0, 0, 500)."\0";
+    $tables = [
+        'head' => pack('N4n2', 0x00010000, 0, 0, 0x5F0F3CF5, 0, 1000).str_repeat("\0", 16).pack('n9', 0, 0, 500, 500, 0, 8, 2, 1, 0),
+        'hhea' => pack('Nn3', 0x00010000, 800, -200 & 0xFFFF, 0).str_repeat("\0", 24).pack('n', 2),
+        'maxp' => pack('Nn', 0x00005000, 2),
+        'hmtx' => pack('n4', 500, 0, 600, 0),
+        'cmap' => pack('n4N', 0, 1, 3, 10, 12).pack('n2N6', 12, 0, 28, 0, 1, 0x41, 0x41, 1),
+        'loca' => pack('N3', 0, 0, strlen($glyph)),
+        'glyf' => $glyph,
+    ];
+    $directory = $body = '';
+    $at = 12 + 16 * count($tables);
+    foreach ($tables as $tag => $table) {
+        $directory .= $tag.pack('N3', 0, $at + strlen($body), strlen($table));
+        $body .= $table.str_repeat("\0", (4 - strlen($table) % 4) % 4);
+    }
+    file_put_contents($path, pack('Nn4', 0x00010000, count($tables), 0, 0, 0).$directory.$body);
+    register_shutdown_function(static fn () => @unlink($path));
+
+    return $path;
+}
+
+/** A pattern that matches the one file $path: FC_FILE is the first thing fontconfig matches on. */
+function fileMatch(FcConfig $config, string $path): ?FcPattern
+{
+    $pattern = FcNameParse(':file='.addcslashes($path, '\\-:,=')) ?? throw new RuntimeException("FcNameParse failed for {$path}");
+    FcConfigSubstitute($config, $pattern, FcMatchPattern);
+    FcDefaultSubstitute($pattern);
+    $match = FcFontMatch($config, $pattern, $result);
+    FcPatternDestroy($pattern);
+
+    return $match;
+}
+
+/**
  * The current configuration and a substituted pattern for $name, ready for FcFontMatch or FcFontSort.
  *
  * @return array{0: FcConfig, 1: FcPattern}
@@ -94,4 +134,22 @@ function substituted(string $name): array
     FcDefaultSubstitute($pattern);
 
     return [$config, $pattern];
+}
+
+/**
+ * Every string left in $list, which is then done (FcStrListDone).
+ *
+ * @return list<string>
+ */
+function drained(?FcStrList $list): array
+{
+    $out = [];
+    while ($list !== null && ($s = FcStrListNext($list)) !== null) {
+        $out[] = $s;
+    }
+    if ($list !== null) {
+        FcStrListDone($list);
+    }
+
+    return $out;
 }

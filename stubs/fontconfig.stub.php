@@ -535,3 +535,399 @@ const FcResultNoId = UNKNOWN;
  * @cvalue FcResultOutOfMemory
  */
 const FcResultOutOfMemory = UNKNOWN;
+
+/**
+ * @var string
+ * @cvalue FC_CHAR_WIDTH
+ */
+const FC_CHAR_WIDTH = UNKNOWN;
+
+/**
+ * @var string
+ * @cvalue FC_CACHE_VERSION
+ */
+const FC_CACHE_VERSION = UNKNOWN;
+
+/**
+ * @var string
+ * @cvalue FC_CACHE_SUFFIX
+ */
+const FC_CACHE_SUFFIX = UNKNOWN;
+
+/**
+ * @var string
+ * @cvalue FC_DIR_CACHE_FILE
+ */
+const FC_DIR_CACHE_FILE = UNKNOWN;
+
+/**
+ * @var string
+ * @cvalue FC_USER_CACHE_FILE
+ */
+const FC_USER_CACHE_FILE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue FC_MAJOR
+ */
+const FC_MAJOR = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue FC_MINOR
+ */
+const FC_MINOR = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue FC_REVISION
+ */
+const FC_REVISION = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue FC_VERSION
+ */
+const FC_VERSION = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue FC_CACHE_VERSION_NUMBER
+ */
+const FC_CACHE_VERSION_NUMBER = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue FC_WIDTH_ULTRACONDENSED
+ */
+const FC_WIDTH_ULTRACONDENSED = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue FC_WIDTH_EXTRACONDENSED
+ */
+const FC_WIDTH_EXTRACONDENSED = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue FC_WIDTH_CONDENSED
+ */
+const FC_WIDTH_CONDENSED = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue FC_WIDTH_SEMICONDENSED
+ */
+const FC_WIDTH_SEMICONDENSED = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue FC_WIDTH_NORMAL
+ */
+const FC_WIDTH_NORMAL = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue FC_WIDTH_SEMIEXPANDED
+ */
+const FC_WIDTH_SEMIEXPANDED = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue FC_WIDTH_EXPANDED
+ */
+const FC_WIDTH_EXPANDED = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue FC_WIDTH_EXTRAEXPANDED
+ */
+const FC_WIDTH_EXTRAEXPANDED = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue FC_WIDTH_ULTRAEXPANDED
+ */
+const FC_WIDTH_ULTRAEXPANDED = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue FC_PROPORTIONAL
+ */
+const FC_PROPORTIONAL = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue FC_DUAL
+ */
+const FC_DUAL = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue FC_MONO
+ */
+const FC_MONO = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue FC_CHARCELL
+ */
+const FC_CHARCELL = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue FC_RGBA_UNKNOWN
+ */
+const FC_RGBA_UNKNOWN = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue FC_RGBA_RGB
+ */
+const FC_RGBA_RGB = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue FC_RGBA_BGR
+ */
+const FC_RGBA_BGR = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue FC_RGBA_VRGB
+ */
+const FC_RGBA_VRGB = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue FC_RGBA_VBGR
+ */
+const FC_RGBA_VBGR = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue FC_RGBA_NONE
+ */
+const FC_RGBA_NONE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue FC_HINT_NONE
+ */
+const FC_HINT_NONE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue FC_HINT_SLIGHT
+ */
+const FC_HINT_SLIGHT = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue FC_HINT_MEDIUM
+ */
+const FC_HINT_MEDIUM = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue FC_HINT_FULL
+ */
+const FC_HINT_FULL = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue FC_LCD_NONE
+ */
+const FC_LCD_NONE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue FC_LCD_DEFAULT
+ */
+const FC_LCD_DEFAULT = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue FC_LCD_LIGHT
+ */
+const FC_LCD_LIGHT = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue FC_LCD_LEGACY
+ */
+const FC_LCD_LEGACY = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue FC_CHARSET_MAP_SIZE
+ */
+const FC_CHARSET_MAP_SIZE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue FC_CHARSET_DONE
+ */
+const FC_CHARSET_DONE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue FC_UTF8_MAX_LEN
+ */
+const FC_UTF8_MAX_LEN = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue FcFalse
+ */
+const FcFalse = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue FcTrue
+ */
+const FcTrue = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue FcDontCare
+ */
+const FcDontCare = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue FcTypeUnknown
+ */
+const FcTypeUnknown = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue FcTypeVoid
+ */
+const FcTypeVoid = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue FcTypeInteger
+ */
+const FcTypeInteger = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue FcTypeDouble
+ */
+const FcTypeDouble = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue FcTypeString
+ */
+const FcTypeString = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue FcTypeBool
+ */
+const FcTypeBool = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue FcTypeMatrix
+ */
+const FcTypeMatrix = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue FcTypeCharSet
+ */
+const FcTypeCharSet = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue FcTypeFTFace
+ */
+const FcTypeFTFace = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue FcTypeLangSet
+ */
+const FcTypeLangSet = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue FcTypeRange
+ */
+const FcTypeRange = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue FcValueBindingWeak
+ */
+const FcValueBindingWeak = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue FcValueBindingStrong
+ */
+const FcValueBindingStrong = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue FcValueBindingSame
+ */
+const FcValueBindingSame = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue FcValueBindingEnd
+ */
+const FcValueBindingEnd = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue FcLangEqual
+ */
+const FcLangEqual = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue FcLangDifferentCountry
+ */
+const FcLangDifferentCountry = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue FcLangDifferentTerritory
+ */
+const FcLangDifferentTerritory = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue FcLangDifferentLang
+ */
+const FcLangDifferentLang = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue FcSetSystem
+ */
+const FcSetSystem = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue FcSetApplication
+ */
+const FcSetApplication = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue FcEndianBig
+ */
+const FcEndianBig = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue FcEndianLittle
+ */
+const FcEndianLittle = UNKNOWN;

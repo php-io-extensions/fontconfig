@@ -4,15 +4,36 @@
     "FcConfig": {"methods": ["pointer", "fromPointer"]},
     "FcPattern": {"methods": ["pointer", "fromPointer"]},
     "FcFontSet": {"methods": ["pointer", "fromPointer"]},
-    "FcCharSet": {"methods": ["pointer", "fromPointer"]}
+    "FcCharSet": {"methods": ["pointer", "fromPointer"]},
+    "FcObjectSet": {"methods": ["pointer", "fromPointer"]},
+    "FcLangSet": {"methods": ["pointer", "fromPointer"]},
+    "FcStrSet": {"methods": ["pointer", "fromPointer"]},
+    "FcStrList": {"methods": ["pointer", "fromPointer"]},
+    "FcRange": {"methods": ["pointer", "fromPointer"]},
+    "FcAtomic": {"methods": ["pointer", "fromPointer"]},
+    "FcCache": {"methods": ["pointer", "fromPointer"]},
+    "FcBlanks": {"methods": ["pointer", "fromPointer"]},
+    "FcFileCache": {"methods": ["pointer", "fromPointer"]}
   },
   "helpers": {
-    "marshal": ["phpfc_live_pattern"],
+    "marshal": ["phpfc_live", "phpfc_live_ft_face", "phpfc_font_sets", "phpfc_value_in", "phpfc_records_in", "phpfc_utf_length"],
     "translate": []
   },
   "sites": {
-    "fontconfig-null-pattern": {"kind": "refusal", "outcome": 1, "probe": "tests/Probes/NullPatternTest.php"},
-    "fontconfig-null-record": {"kind": "refusal", "outcome": 1, "probe": "tests/Probes/NullRecordTest.php"}
+    "fontconfig-null-handle": {"kind": "refusal", "outcome": 1, "probe": "tests/Probes/NullHandleTest.php"},
+    "fontconfig-null-record": {"kind": "refusal", "outcome": 1, "probe": "tests/Probes/NullRecordTest.php"},
+    "fontconfig-ft-face-null": {"kind": "refusal", "outcome": 1, "probe": "tests/Probes/FtFaceNullTest.php"},
+    "fontconfig-value-null": {"kind": "refusal", "outcome": 1, "probe": "tests/Probes/ValueNullTest.php"},
+    "fontconfig-nsets": {"kind": "refusal", "outcome": 1, "probe": "tests/Probes/LengthTest.php"},
+    "fontconfig-utf-length": {"kind": "refusal", "outcome": 1, "probe": "tests/Probes/LengthTest.php"},
+    "fontconfig-set-name": {"kind": "refusal", "outcome": 1, "probe": "tests/Probes/IndexTest.php"},
+    "fontconfig-cache-subdir": {"kind": "refusal", "outcome": 1, "probe": "tests/Probes/IndexTest.php"}
   },
-  "typemap": {}
+  "typemap": {
+    "FcChar32*": ["array"],
+    "FcObjectType*": ["array"],
+    "FcConstant*": ["array"],
+    "stat*": ["array"],
+    "FcChar8*": ["int"]
+  }
 }

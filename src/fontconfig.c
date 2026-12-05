@@ -31,6 +31,9 @@ PHP_MINIT_FUNCTION(fontconfig)
 #endif
 	phpfc_register_FcPattern(module_number);
 	phpfc_register_FcConfig(module_number);
+	phpfc_register_FcStr(module_number);
+	phpfc_register_FcCache(module_number);
+	phpfc_register_FcFreeType(module_number);
 
 	return SUCCESS;
 }
@@ -58,8 +61,15 @@ PHP_MINFO_FUNCTION(fontconfig)
 	php_info_print_table_end();
 }
 
+static const zend_module_dep fontconfig_deps[] = {
+	ZEND_MOD_OPTIONAL("freetype")
+	ZEND_MOD_END
+};
+
 zend_module_entry fontconfig_module_entry = {
-	STANDARD_MODULE_HEADER,
+	STANDARD_MODULE_HEADER_EX,
+	NULL,
+	fontconfig_deps,
 	"fontconfig",
 	NULL,
 	PHP_MINIT(fontconfig),

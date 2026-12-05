@@ -6,7 +6,7 @@
 
 
 [![CI](https://img.shields.io/github/actions/workflow/status/php-io-extensions/fontconfig/ci.yml?style=flat-square&label=CI)](https://github.com/php-io-extensions/fontconfig/actions/workflows/ci.yml)
-[![fontconfig API](https://img.shields.io/badge/fontconfig_API-6.5%25_%2815%2F232%29-blue?style=flat-square)](SUPPORT.md)
+[![fontconfig API](https://img.shields.io/badge/fontconfig_API-97.8%25_%28227%2F232%29-blue?style=flat-square)](SUPPORT.md)
 [![Packagist](https://img.shields.io/packagist/v/php-io-extensions/fontconfig?style=flat-square)](https://packagist.org/packages/php-io-extensions/fontconfig)
 [![PHP](https://img.shields.io/packagist/dependency-v/php-io-extensions/fontconfig/php?style=flat-square&label=PHP)](https://packagist.org/packages/php-io-extensions/fontconfig)
 [![License](https://img.shields.io/github/license/php-io-extensions/fontconfig?style=flat-square)](LICENSE)
@@ -20,7 +20,7 @@ Text that names a font by family, "monospace" or "Inter Bold", needs a file befo
 
 <b>fontconfig</b> answers that question on Linux and BSD desktops, and Homebrew's build answers it on macOS from the system fonts: parse a name into a pattern, let the configuration fill in the defaults, and ask for the best match, or for the whole list in order of preference with the characters each font covers. It is written in C, and its documentation covers every call.
 
-<b>The only problem?</b> PHP can't reach it. This extension binds fontconfig one to one under the C names, at the fontconfig 2.15.0 API: the configuration, patterns parsed from names, substitution, matching and sorting, pattern properties, and character sets. Handles are one PHP object per native pointer, a font set's patterns are read from the native set as a list, and `FcResult` comes back through a by-reference argument, as in C. No defaults, no composites, no opinions: what fontconfig documents is what you call.
+<b>The only problem?</b> PHP can't reach it. This extension binds fontconfig one to one under the C names, at the fontconfig 2.15.0 API: the configuration and its files, patterns and names, substitution, matching, sorting and listing, values, matrices, character sets, language sets and ranges, string sets, directory caches and scanning, and, with [ext-freetype](https://github.com/php-io-extensions/freetype) loaded, the calls that read an `FT_Face`. Handles are one PHP object per native pointer, a font set's patterns are read from the native set as a list, C structs are classes with public fields, and `FcResult` comes back through a by-reference argument, as in C. No defaults, no composites, no opinions: what fontconfig documents is what you call.
 
 ## Basic usage
 
@@ -76,6 +76,7 @@ The file and index go straight to ext-freetype's `FT_New_Face()`. The answers de
 |---|---|
 | OS | Linux or macOS. `composer.json` lists those two families. On macOS, Homebrew's fontconfig reads the system fonts. |
 | PHP | 8.4 or newer, NTS or ZTS. |
+| Extensions | None. [ext-freetype](https://github.com/php-io-extensions/freetype) is optional: when it is loaded, it starts first and the six `fcfreetype.h` calls are registered; without it those six functions do not exist. |
 | Libraries | fontconfig 2.15.0 or newer, with its headers, found through `pkg-config` (`fontconfig`). 2.15.0 is the floor: nothing newer is bound. |
 
 To build it you need a C compiler, `pkg-config`, fontconfig's development files, and the development files of the PHP you intend to load it into:
@@ -142,36 +143,52 @@ fontconfig library => 2.18.3
 
 ## API
 
-Function, handle and constant names are the C names, so [fontconfig's developer reference](https://www.freedesktop.org/software/fontconfig/fontconfig-devel/) is the reference: 15 functions, one stub per group in [`stubs/`](stubs), each declared with its PHP types. [SUPPORT.md](SUPPORT.md) lists every function fontconfig 2.15.0 declares in `fontconfig.h` and `fcfreetype.h`, bound or not; the API badge is computed from it.
+Function, handle and constant names are the C names, so [fontconfig's developer reference](https://www.freedesktop.org/software/fontconfig/fontconfig-devel/) is the reference: 227 functions, one stub per group in [`stubs/`](stubs), each declared with its PHP types. [SUPPORT.md](SUPPORT.md) lists every function fontconfig 2.15.0 declares in `fontconfig.h` and `fcfreetype.h`, bound or not; the API badge is computed from it.
 
 | Stub | Functions | What it covers |
 |---|---|---|
-| `FcConfig` | 7 | `FcInitLoadConfigAndFonts()`, `FcConfigDestroy()`, `FcConfigSubstitute()`, `FcDefaultSubstitute()`, `FcFontMatch()`, `FcFontSort()`, `FcFontSetDestroy()`; the `FcConfig` and `FcFontSet` handles. |
-| `FcPattern` | 8 | `FcNameParse()`, `FcPatternDestroy()`, `FcPatternGetString()`, `FcPatternGetInteger()`, `FcPatternGetCharSet()`, `FcCharSetHasChar()`, `FcCharSetDestroy()`, `FcWeightFromOpenTypeDouble()`; the `FcPattern` and `FcCharSet` handles. |
-| `fontconfig` | — | The `FC_*` property names, the `FcMatch*` kinds and the `FcResult*` values. |
+| `FcConfig` | 59 | Initialization and `FcGetVersion()`; the configuration, its files, directories, caches, sysroot and application fonts, and `FcConfigFileInfoIter`; substitution, `FcFontMatch()`, `FcFontSort()`, `FcFontList()`, `FcFontRenderPrepare()` and their `FcFontSet*` forms over several sets; font sets, object sets and blanks. The `FcConfig`, `FcFontSet`, `FcObjectSet` and `FcBlanks` handles. |
+| `FcPattern` | 105 | Names, object types and constants; patterns, their typed getters and adders, `FcPatternGet()` and `FcPatternAdd()` with an `FcValue`, and the `FcPatternIter` calls; values, matrices, charsets and their pages, langsets, ranges, and the weight conversions. The `FcPattern`, `FcCharSet`, `FcLangSet` and `FcRange` handles. |
+| `FcStr` | 27 | String copies, comparison, search, case folding and paths; UTF-8 and UTF-16 decoding; string sets and lists. The `FcStrSet` and `FcStrList` handles. |
+| `FcCache` | 30 | Directory caches, file and directory scanning, `FcFreeTypeQuery()`, `FcFreeTypeQueryAll()`, and atomic file replacement. The `FcCache`, `FcAtomic` and `FcFileCache` handles. |
+| `FcFreeType` | 6 | `FcFreeTypeCharIndex()`, `FcFreeTypeCharSet()`, `FcFreeTypeCharSetAndSpacing()`, `FcFreeTypeQueryFace()`, `FcPatternGetFTFace()`, `FcPatternAddFTFace()`. Registered only when ext-freetype is loaded. |
+| `fontconfig` | — | 155 constants: the `FC_*` property names and file names, the weight, slant, width, spacing, RGBA, hinting and LCD values, `FcFalse`, `FcTrue`, `FcDontCare`, and the `FcType*`, `FcMatch*`, `FcResult*`, `FcValueBinding*`, `FcLang*`, `FcSet*` and `FcEndian*` values. |
+
+Five functions are not bound: `FcPatternBuild()`, `FcObjectSetBuild()` and `FcStrBuildFilename()` are variadic, and `FcPatternVaBuild()` and `FcObjectSetVaBuild()` take a `va_list`. C fixes a call's argument count when it is compiled, so no binding can make them with a count it learns at run time. Build the pattern with `FcPatternCreate()` and `FcPatternAdd*()`, or the object set with `FcObjectSetCreate()` and `FcObjectSetAdd()`.
 
 ### Translations
 
 Every C parameter is its own PHP parameter, in C order. The only differences from C:
 
-- `const FcChar8 *` and `const char *` are a `string`. A property name is one of the `FC_*` string constants (`FC_FILE`, `FC_FAMILY`, `FC_CHARSET`, …).
-- An out-parameter is a by-reference parameter: `FcFontMatch($config, $pattern, $result)` writes the `FcResult` to `$result`. `FcPatternGetString()`, `FcPatternGetInteger()` and `FcPatternGetCharSet()` write the value, or `null` when the result is not `FcResultMatch`; the string is a copy.
-- A `null` `FcConfig` is NULL: fontconfig uses the current configuration. So is an `FcConfig` that holds NULL (destroyed with `FcConfigDestroy()`, or made from address 0): a call with it works on the current configuration, not on the destroyed one. This is not refused, because NULL is a valid argument and nothing crashes.
-- `FcBool` is `bool`. `FcMatchKind`, `FcResult` and `FcChar32` are `int`.
-- `FcConfig`, `FcPattern`, `FcFontSet` and `FcCharSet` are `final` handles with a private constructor, not cloneable or serializable, with `pointer(): int` and `static fromPointer(int $pointer): static`. `fromPointer()` trusts any address. The same native pointer and class in one thread is the same PHP object. `FcFontSet::$nfont`, `$sfont` and `$fonts` read the native set each time PHP reads them, and so do `isset()`, `empty()`, `var_dump()` and `print_r()`.
+- `const FcChar8 *` and `const char *` are a `string`. A property name is one of the `FC_*` string constants (`FC_FILE`, `FC_FAMILY`, `FC_CHARSET`, …). A string fontconfig makes comes back as a copy, and fontconfig's own is freed. `FcStrFree()` takes an address, for a string you got from fontconfig by address.
+- An out-parameter is a by-reference parameter: `FcFontMatch($config, $pattern, $result)` writes the `FcResult` to `$result`. The `FcPatternGet*()` calls write the value, or `null` when the result is not `FcResultMatch`.
+- A `null` `FcConfig` is NULL: fontconfig uses the current configuration. So is an `FcConfig` that holds NULL (destroyed with `FcConfigDestroy()`, or made from address 0): a call with it works on the current configuration, not on the destroyed one. This is not refused, because NULL is a valid argument and nothing crashes. `FcConfigParseAndLoad()` and `FcConfigParseAndLoadFromMemory()` are the exception: fontconfig 2.15.0 reads the configuration without a check, so their `$config` is not nullable; pass `FcConfigGetCurrent()`.
+- `FcBool` is `bool`. The enums and `FcChar32` are `int`, against the constants of the same names.
+- A C array is a PHP array, with its count kept as its own argument where C has one: `FcFontSetList()`, `FcFontSetMatch()` and `FcFontSetSort()` take an array of `FcFontSet` and `$nsets`; `FcNameRegisterObjectTypes()` and `FcNameRegisterConstants()` take an array of `FcObjectType` or `FcConstant`. A charset page is an array of `FC_CHARSET_MAP_SIZE` ints, and `FcDirCacheLoadFile()` writes the cache file's `struct stat` as an array keyed by field name (`st_dev`, `st_ino`, …).
+- `FcValue`, `FcMatrix`, `FcObjectType`, `FcConstant`, `FcPatternIter` and `FcConfigFileInfoIter` are classes with public fields, copied in before the call and written back after it. `FcValue::$type` names the member `$u` holds: an int, float, bool, string, `FcMatrix`, `FcCharSet`, `FcLangSet`, `FcRange` or ext-freetype `FT_Face`, or `null` for `FcTypeVoid`. The iterators hold fontconfig's own state; make one with `new` and pass it to the `*IterStart()` or `*IterInit()` call.
+- An `FT_Face` is ext-freetype's handle, read through its `pointer()` method; `FcPatternGetFTFace()` answers one through `FT_Face::fromPointer()`.
+- The print calls, `FcPatternPrint()`, `FcFontSetPrint()` and `FcValuePrint()`, write with C stdio to the process's standard output, not through PHP's output buffer.
+- The handles (`FcConfig`, `FcPattern`, `FcFontSet`, `FcCharSet`, `FcObjectSet`, `FcLangSet`, `FcRange`, `FcStrSet`, `FcStrList`, `FcCache`, `FcAtomic`, `FcBlanks`, `FcFileCache`) are `final` with a private constructor, not cloneable or serializable, with `pointer(): int` and `static fromPointer(int $pointer): static`. `fromPointer()` trusts any address. The same native pointer and class in one thread is the same PHP object. `FcFontSet::$nfont`, `$sfont` and `$fonts` read the native set each time PHP reads them, and so do `isset()`, `empty()`, `var_dump()` and `print_r()`. fontconfig 2.15.0 makes no `FcBlanks` or `FcFileCache`, so those only ever hold NULL.
 
 ### Lifetime
 
-Dropping the last PHP reference does not destroy the native object. The patterns in `$fonts` belong to the set, and `FcFontSetDestroy()` releases them; two sets sorted from one configuration share its patterns, and a shared pattern is released with the last set that holds it. A charset read with `FcPatternGetCharSet()` belongs to its pattern, and `FcPatternDestroy()` releases it. The charset `FcFontSort()` writes to `$csp` belongs to the caller: destroy it with `FcCharSetDestroy()`.
+Dropping the last PHP reference does not destroy the native object. What a call hands you (a create, copy, duplicate, match, sort or list) is yours: destroy it with its destroy call. Each reference call, `FcPatternReference()`, `FcConfigReference()` or `FcCharSetCopy()`, is one more destroy call before the handle holds NULL. `FcFontSetAdd()` hands your pattern to the set, and `FcFontSetDestroy()` destroys it.
+
+The patterns in `$fonts` belong to the set, and `FcFontSetDestroy()` releases them; two sets sorted from one configuration share its patterns, and a shared pattern is released with the last set that holds it. A charset, langset or range read from a pattern, through a getter or an `FcValue`, belongs to the pattern, and `FcPatternDestroy()` releases it. `FcValueDestroy()` destroys the charset, langset and range the value holds. `FcFini()` frees everything fontconfig keeps, and a handle to any of it then holds a freed address.
 
 ### Refusals
 
-The extension refuses two calls, each of which crashes the process otherwise ([`tests/Probes`](tests/Probes) shows each crash on a probe build):
+The extension refuses a call only when fontconfig 2.15.0 would crash on it ([`tests/Probes`](tests/Probes) shows each crash on a probe build). Each refusal is a `ValueError`:
 
-- An `FcPattern` that holds NULL (destroyed, or made from address 0) in `FcConfigSubstitute()`, `FcDefaultSubstitute()`, `FcFontMatch()` or `FcFontSort()`: `ValueError`. The first two dereference it; the last two assert and abort.
-- Reading `nfont`, `sfont` or `fonts` of an `FcFontSet` that holds NULL: `ValueError`.
+- A handle that holds NULL (destroyed, or made from address 0) where fontconfig dereferences it without a check: `FcConfigSubstitute()`, `FcDefaultSubstitute()`, `FcFontMatch()`, `FcFontSort()`, `FcObjectSetAdd()`, the string set, string list, cache and atomic calls, `FcConfigParseAndLoad()` and `FcConfigParseAndLoadFromMemory()`, among others.
+- Reading `nfont`, `sfont` or `fonts` of an `FcFontSet` that holds NULL.
+- An `FcValue` whose pointer member is `null` in `FcPatternAdd()` and `FcPatternAddWeak()` (a string or range), `FcValueSave()` (a string or range), `FcValueEqual()` (two strings, langsets or ranges) and `FcValuePrint()` (a matrix, charset, langset or range).
+- An `FT_Face` that holds NULL in `FcFreeTypeCharSetAndSpacing()` and `FcFreeTypeQueryFace()`.
+- An `$nsets` past the end of `$sets` in `FcFontSetList()`, `FcFontSetMatch()` and `FcFontSetSort()`.
+- A `$len` past the end of the string in `FcUtf8Len()` and `FcUtf16Len()`.
+- A set other than `FcSetSystem` or `FcSetApplication` in `FcConfigGetFonts()`, and an `$i` not below `FcCacheNumSubdir()` in `FcCacheSubdir()`.
 
-A NULL pattern passes through to `FcPatternGet*()`, which answers `FcResultNoMatch`; a NULL charset to `FcCharSetHasChar()`, which answers `false`; and NULL to every destroy call.
+NULL passes through where fontconfig checks it: a NULL pattern to `FcPatternGet*()`, which answers `FcResultNoMatch`, and to `FcFontList()`, which answers an empty set; a NULL charset to `FcCharSetHasChar()`, which answers `false`; a NULL face to `FcFreeTypeCharIndex()` and `FcFreeTypeCharSet()`; and NULL to every destroy call except `FcStrListDone()`. `FcUtf8ToUcs4()` and `FcUtf16ToUcs4()` take a `$len` past the end, since neither reads outside the string.
 
 ## Extensions you might use with this one
 
@@ -200,7 +217,7 @@ Point your agent at the repo and it has the same context the maintainer has. Poi
 
 ## Running the test suite
 
-The suite is Pest v4: matching monospace to a font file, finding a fallback font for U+4E2D, sets that share patterns, missing properties, the current configuration, handle identity, and the coverage script. It runs on Linux and macOS against the machine's own fonts; the fallback test needs an installed font with CJK coverage (`fonts-noto-cjk` on Debian). Build the module, then enable it through an ini scan directory rather than `-d`, so the child processes the tests start load it too:
+The suite is Pest v4: matching monospace to a font file, finding a fallback font for U+4E2D, sets that share patterns, missing properties, the current configuration, handle identity and references, patterns and their iterator, values, matrices, charsets, langsets, ranges, names, strings, caches and atomic files, the FreeType calls, and the coverage script. It runs on Linux and macOS against the machine's own fonts; the fallback test needs an installed font with CJK coverage (`fonts-noto-cjk` on Debian), and the FreeType tests skip unless ext-freetype is loaded. Build the module, then enable it through an ini scan directory rather than `-d`, so the child processes the tests start load it too:
 
 ```bash
 git clone https://github.com/php-io-extensions/fontconfig.git
@@ -212,11 +229,11 @@ PHP_INI_SCAN_DIR=":/tmp/fontconfig-ini" php -d memory_limit=128M vendor/bin/pest
 ```
 
 ```console
-Tests:    4 skipped, 46 passed (101 assertions)
-Duration: 0.21s
+Tests:    41 skipped, 137 passed (477 assertions)
+Duration: 6.16s
 ```
 
-The four skipped tests are in [`tests/Probes`](tests/Probes): they run only against a probe build (`./configure --enable-fontconfig --enable-fontconfig-probes`, or `FONTCONFIG_CONFIGURE=--enable-fontconfig-probes ./install-macos.sh`), which can turn each refusal off to show the crash it prevents. Never install a probe build for use.
+The 41 skipped tests are in [`tests/Probes`](tests/Probes): they run only against a probe build (`./configure --enable-fontconfig --enable-fontconfig-probes`, or `FONTCONFIG_CONFIGURE=--enable-fontconfig-probes ./install-macos.sh`), which can turn each refusal off to show the crash it prevents. Never install a probe build for use.
 
 The leading `:` keeps your PHP's own scan directory and adds the second one. If that PHP already loads an installed `fontconfig.so`, the suite warns `Module "fontconfig" is already loaded` and tests the installed one instead; copy the scan directory somewhere, replace its fontconfig ini with the line above, and point `PHP_INI_SCAN_DIR` at the copy without the colon. A module only loads in the PHP whose `phpize` built it: for Homebrew's ZTS build, run `phpize` and pass `--with-php-config` from `/opt/homebrew/opt/php@8.4-zts/bin`. Set `XDEBUG_MODE=off` for any timing you intend to read.
 
