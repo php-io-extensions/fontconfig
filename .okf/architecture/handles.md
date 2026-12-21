@@ -5,7 +5,7 @@ description: One PHP object per native pointer and class, the references PHP hol
 resource: src/runtime.c
 tags: [fontconfig, zend, lifetime]
 status: draft
-generated: { by: claude/opus-5.5, at: 2026-12-04T23:00:00-05:00 }
+generated: { by: Codex, at: 2026-12-20T19:27:19-05:00 }
 sources:
   - id: runtime
     resource: src/runtime.h
@@ -17,7 +17,7 @@ sources:
 
 # Overview
 
-A handle is `phpfc_handle { void *ptr; zval children; uint32_t owners; uint32_t refs; zend_object std; }`. `ptr` is the native object, or NULL once destroyed or when made by `fromPointer(0)`. `free_obj` drops the identity entry and the children; it never calls a destroy function. The handle classes are `FcConfig`, `FcPattern`, `FcFontSet`, `FcCharSet`, `FcObjectSet`, `FcLangSet`, `FcRange`, `FcStrSet`, `FcStrList`, `FcCache`, `FcAtomic`, `FcBlanks` and `FcFileCache`. fontconfig 2.15.0 makes no `FcBlanks` and no `FcFileCache`, so those two only ever hold NULL.[^runtime]
+A handle is `phpfc_handle { void *ptr; zval children; uint32_t owners; uint32_t refs; zend_object std; }`. The object handlers and the conversion back to the handle both use `offsetof(phpfc_handle, std)` for the target architecture. `ptr` is the native object, or NULL once destroyed or when made by `fromPointer(0)`. `free_obj` drops the identity entry and the children; it never calls a destroy function. The handle classes are `FcConfig`, `FcPattern`, `FcFontSet`, `FcCharSet`, `FcObjectSet`, `FcLangSet`, `FcRange`, `FcStrSet`, `FcStrList`, `FcCache`, `FcAtomic`, `FcBlanks` and `FcFileCache`. fontconfig 2.15.0 makes no `FcBlanks` and no `FcFileCache`, so those two only ever hold NULL.[^runtime]
 
 # Identity and children
 

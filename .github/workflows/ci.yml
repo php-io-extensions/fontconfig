@@ -12,8 +12,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, macos-15]
-        php: ['8.4', '8.5']
+        os: [ubuntu-24.04, macos-15, macos-26]
+        php: ['8.4', '8.5', '8.6']
         ts: [nts, zts]
 
     steps:
@@ -23,13 +23,13 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
-          tools: none
+          tools: composer
         env:
           phpts: ${{ matrix.ts == 'zts' && 'ts' || 'nts' }}
 
       - name: Install fontconfig (Linux)
         if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install -y libfontconfig-dev
+        run: sudo apt-get update && sudo apt-get install -y libfontconfig-dev fonts-dejavu-core fonts-noto-cjk
 
       - name: Install fontconfig (macOS)
         if: runner.os == 'macOS'
@@ -45,3 +45,11 @@ jobs:
         run: |
           php -n -d extension="$PWD/modules/fontconfig.so" -r 'exit(extension_loaded("fontconfig") ? 0 : 1);'
           php -n -d extension="$PWD/modules/fontconfig.so" --ri fontconfig
+
+      - name: Test
+        run: |
+          composer install --no-interaction --no-progress
+          mkdir -p "$RUNNER_TEMP/fontconfig-ini"
+          echo "extension=$PWD/modules/fontconfig.so" > "$RUNNER_TEMP/fontconfig-ini/30-fontconfig.ini"
+          export PHP_INI_SCAN_DIR=":$RUNNER_TEMP/fontconfig-ini"
+          XDEBUG_MODE=off php -d memory_limit=512M vendor/bin/pest --ci

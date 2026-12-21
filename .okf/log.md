@@ -1,5 +1,10 @@
 # Log
 
+## 2026-12-20
+
+* **0.12.0** uses standard C `offsetof` for [handles](architecture/handles.md) on PHP 8.4–8.6. The Pest 5 suite checks the high bit of a charset word on both integer widths. Crash probes run separately.
+* **[Packaging](runbooks/build.md)** dispatches APT and Homebrew builds on version tags. Both package managers install the linked fontconfig library.
+
 ## 2026-12-04
 
 * **The rest of the API**: 202 functions, for 227 of the 232 that `fontconfig.h` and `fcfreetype.h` declare at 2.15.0. Three new stubs, `FcStr`, `FcCache` and `FcFreeType`, each with its own C file; the config, pattern, value, matrix, charset, langset, range, name, string, cache, atomic and FreeType calls; 155 constants. Built and tested on Homebrew PHP 8.4 NTS and ZTS against fontconfig 2.18.3, and on Ubuntu 24.04 against 2.15.0. [bindings](api/bindings.md), [handles](architecture/handles.md).

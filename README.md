@@ -92,7 +92,21 @@ brew install pkgconf fontconfig php@8.4
 
 ## Installation
 
-### With PHP PIE (recommended)
+### Prebuilt packages
+
+After adding the [APT repository](https://github.com/php-io-extensions/apt#install) or [Homebrew tap](https://github.com/php-io-extensions/homebrew-tap#install), install the package for your PHP version. The package manager installs the fontconfig library and enables the extension.
+
+```bash
+# Debian or Ubuntu
+sudo apt install php8.4-fontconfig
+
+# macOS on Apple silicon
+brew install php-io-extensions/tap/php8.4-fontconfig
+```
+
+For thread-safe PHP, use `php8.4-zts-fontconfig`. Replace `8.4` with `8.5` or `8.6` as needed.
+
+### With PHP PIE
 
 [PIE](https://github.com/php/pie) is the PHP Foundation's installer for extensions. It downloads the tagged source from Packagist, builds it against the PHP on your `PATH`, installs the module and enables it. `sudo` where your PHP's extension directory is root-owned, as on Debian; not on a Homebrew Mac. Install fontconfig first:
 
@@ -136,9 +150,9 @@ $ php --ri fontconfig
 fontconfig
 
 fontconfig support => enabled
-Version => 0.11.1
-fontconfig headers => 2.18.3
-fontconfig library => 2.18.3
+Version => 0.12.0
+fontconfig headers => 2.18.4
+fontconfig library => 2.18.4
 ```
 
 ## API
@@ -163,7 +177,7 @@ Every C parameter is its own PHP parameter, in C order. The only differences fro
 - `const FcChar8 *` and `const char *` are a `string`. A property name is one of the `FC_*` string constants (`FC_FILE`, `FC_FAMILY`, `FC_CHARSET`, …). A string fontconfig makes comes back as a copy, and fontconfig's own is freed. `FcStrFree()` takes an address, for a string you got from fontconfig by address.
 - An out-parameter is a by-reference parameter: `FcFontMatch($config, $pattern, $result)` writes the `FcResult` to `$result`. The `FcPatternGet*()` calls write the value, or `null` when the result is not `FcResultMatch`.
 - A `null` `FcConfig` is NULL: fontconfig uses the current configuration. So is an `FcConfig` that holds NULL (destroyed with `FcConfigDestroy()`, or made from address 0): a call with it works on the current configuration, not on the destroyed one. This is not refused, because NULL is a valid argument and nothing crashes. `FcConfigParseAndLoad()` and `FcConfigParseAndLoadFromMemory()` are the exception: fontconfig 2.15.0 reads the configuration without a check, so their `$config` is not nullable; pass `FcConfigGetCurrent()`.
-- `FcBool` is `bool`. The enums and `FcChar32` are `int`, against the constants of the same names.
+- `FcBool` is `bool`. The enums and `FcChar32` are `int`, against the constants of the same names. On 32-bit PHP, charset words with bit 31 set are negative. Compare the end of a page walk with `FC_CHARSET_DONE` on either architecture.
 - A C array is a PHP array, with its count kept as its own argument where C has one: `FcFontSetList()`, `FcFontSetMatch()` and `FcFontSetSort()` take an array of `FcFontSet` and `$nsets`; `FcNameRegisterObjectTypes()` and `FcNameRegisterConstants()` take an array of `FcObjectType` or `FcConstant`. A charset page is an array of `FC_CHARSET_MAP_SIZE` ints, and `FcDirCacheLoadFile()` writes the cache file's `struct stat` as an array keyed by field name (`st_dev`, `st_ino`, …).
 - `FcValue`, `FcMatrix`, `FcObjectType`, `FcConstant`, `FcPatternIter` and `FcConfigFileInfoIter` are classes with public fields, copied in before the call and written back after it. `FcValue::$type` names the member `$u` holds: an int, float, bool, string, `FcMatrix`, `FcCharSet`, `FcLangSet`, `FcRange` or ext-freetype `FT_Face`, or `null` for `FcTypeVoid`. The iterators hold fontconfig's own state; make one with `new` and pass it to the `*IterStart()` or `*IterInit()` call.
 - An `FT_Face` is ext-freetype's handle, read through its `pointer()` method; `FcPatternGetFTFace()` answers one through `FT_Face::fromPointer()`.
@@ -217,7 +231,7 @@ Point your agent at the repo and it has the same context the maintainer has. Poi
 
 ## Running the test suite
 
-The suite is Pest v4: matching monospace to a font file, finding a fallback font for U+4E2D, sets that share patterns, missing properties, the current configuration, handle identity and references, patterns and their iterator, values, matrices, charsets, langsets, ranges, names, strings, caches and atomic files, the FreeType calls, and the coverage script. It runs on Linux and macOS against the machine's own fonts; the fallback test needs an installed font with CJK coverage (`fonts-noto-cjk` on Debian), and the FreeType tests skip unless ext-freetype is loaded. Build the module, then enable it through an ini scan directory rather than `-d`, so the child processes the tests start load it too:
+The Pest 5 suite covers matching monospace to a font file, finding a fallback font for U+4E2D, sets that share patterns, missing properties, the current configuration, handle identity and references, patterns and their iterator, values, matrices, charsets, langsets, ranges, names, strings, caches and atomic files, the FreeType calls, and the coverage script. It runs on Linux and macOS against the machine's own fonts; the fallback test needs an installed font with CJK coverage (`fonts-noto-cjk` on Debian), and the FreeType tests skip unless ext-freetype is loaded. Build the module, then enable it through an ini scan directory rather than `-d`, so the child processes the tests start load it too:
 
 ```bash
 git clone https://github.com/php-io-extensions/fontconfig.git
@@ -228,14 +242,9 @@ mkdir -p /tmp/fontconfig-ini && echo "extension=$PWD/modules/fontconfig.so" > /t
 PHP_INI_SCAN_DIR=":/tmp/fontconfig-ini" php -d memory_limit=128M vendor/bin/pest
 ```
 
-```console
-Tests:    41 skipped, 137 passed (477 assertions)
-Duration: 6.16s
-```
+The default suite excludes [crash probes](tests/Probes). Run them explicitly with `vendor/bin/pest tests/Probes` against a build configured with `--enable-fontconfig --enable-fontconfig-probes`. Only a probe build can turn off a safety check to demonstrate the crash it prevents. Never ship a probe build.
 
-The 41 skipped tests are in [`tests/Probes`](tests/Probes): they run only against a probe build (`./configure --enable-fontconfig --enable-fontconfig-probes`, or `FONTCONFIG_CONFIGURE=--enable-fontconfig-probes ./install-macos.sh`), which can turn each refusal off to show the crash it prevents. Never install a probe build for use.
-
-The leading `:` keeps your PHP's own scan directory and adds the second one. If that PHP already loads an installed `fontconfig.so`, the suite warns `Module "fontconfig" is already loaded` and tests the installed one instead; copy the scan directory somewhere, replace its fontconfig ini with the line above, and point `PHP_INI_SCAN_DIR` at the copy without the colon. A module only loads in the PHP whose `phpize` built it: for Homebrew's ZTS build, run `phpize` and pass `--with-php-config` from `/opt/homebrew/opt/php@8.4-zts/bin`. Set `XDEBUG_MODE=off` for any timing you intend to read.
+The leading `:` keeps your PHP's own scan directory and adds the second one. If that PHP already loads an installed `fontconfig.so`, the suite warns `Module "fontconfig" is already loaded` and tests the installed one instead; copy the scan directory somewhere, replace its fontconfig ini with the line above, and point `PHP_INI_SCAN_DIR` at the copy without the colon. A module only loads in the PHP whose `phpize` built it: for Homebrew's ZTS build, run `phpize` and pass `--with-php-config` from `/opt/homebrew/opt/php@8.4-zts/bin`.
 
 ## Contributing
 

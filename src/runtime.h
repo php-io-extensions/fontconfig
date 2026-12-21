@@ -7,6 +7,7 @@
 
 #include "php.h"
 #include "php_fontconfig.h"
+#include <stddef.h>
 #include <fontconfig/fontconfig.h>
 
 ZEND_BEGIN_MODULE_GLOBALS(fontconfig)
@@ -26,7 +27,7 @@ typedef struct {
 
 static zend_always_inline phpfc_handle *phpfc_handle_from(zend_object *obj)
 {
-	return (phpfc_handle *) ((char *) obj - XtOffsetOf(phpfc_handle, std));
+	return (phpfc_handle *) ((char *) obj - offsetof(phpfc_handle, std));
 }
 
 /* Handle class setup: object layout, no clone, not serializable, final. read is the class's

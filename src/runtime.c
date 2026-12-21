@@ -109,7 +109,7 @@ static HashTable *phpfc_get_gc(zend_object *obj, zval **table, int *n)
 void phpfc_handle_setup_in(zend_object_handlers *h, zend_class_entry *ce, zend_object_read_property_t read)
 {
 	memcpy(h, zend_get_std_object_handlers(), sizeof(zend_object_handlers));
-	h->offset = XtOffsetOf(phpfc_handle, std);
+	h->offset = offsetof(phpfc_handle, std);
 	h->free_obj = phpfc_free_object;
 	h->clone_obj = NULL;
 	h->get_gc = phpfc_get_gc;

@@ -75,3 +75,11 @@ it('walks a charset\'s pages, and reads a page\'s coverage', function (): void {
         ->and(FcCharSetCoverage($set, 0x200, $coverage))->toBe(0)
         ->and($coverage)->toBe(array_fill(0, FC_CHARSET_MAP_SIZE, 0));
 });
+
+it('preserves the high bit of a charset word for the underscore glyph', function (): void {
+    $set = charset(0x5F);
+    expect(FcCharSetFirstPage($set, $map, $next))->toBe(0)
+        ->and($map[2])->toBe(1 << 31)
+        ->and(FcCharSetNextPage($set, $map, $next))->toBe(FC_CHARSET_DONE);
+    FcCharSetDestroy($set);
+});
