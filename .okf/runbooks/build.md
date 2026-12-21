@@ -5,7 +5,7 @@ description: Release and probe builds on macOS and Linux, and the test runs that
 resource: install-macos.sh
 tags: [fontconfig, build]
 status: draft
-generated: { by: Codex, at: 2026-12-20T19:27:19-05:00 }
+generated: { by: Codex, at: 2026-12-20T20:08:05-05:00 }
 sources:
   - id: mac
     resource: install-macos.sh
@@ -24,6 +24,6 @@ Pest 5 excludes crash probes from the default suite. Run `composer install`, the
 
 # Packaging
 
-A pushed `v*` tag dispatches the APT and Homebrew workflows. Each builds and tests the extension for PHP 8.4–8.6 NTS and ZTS. APT uses `libfontconfig-dev` to build and installs DejaVu and Noto CJK for tests. Debian derives the dependency on `libfontconfig1` from the linked module. The tap uses the same linkage to promote Homebrew’s `fontconfig` to a runtime dependency.
+A pushed `v*` tag dispatches the APT and Homebrew workflows. Each builds and tests the extension for PHP 8.4–8.6 NTS and ZTS. APT uses `libfontconfig-dev` to build and installs DejaVu and Noto CJK for tests. Debian derives the dependency on `libfontconfig1` from the linked module. Homebrew needs a direct build dependency on `freetype` because `fcfreetype.h` includes `ft2build.h` even when the optional PHP extension is absent. The tap uses the same linkage to promote Homebrew’s `fontconfig` to a runtime dependency.
 
 [^mac]: macOS installer

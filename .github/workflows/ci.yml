@@ -33,7 +33,7 @@ jobs:
 
       - name: Install fontconfig (macOS)
         if: runner.os == 'macOS'
-        run: brew install fontconfig pkgconf
+        run: brew install fontconfig freetype pkgconf
 
       - name: Build
         run: |

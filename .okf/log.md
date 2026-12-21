@@ -2,6 +2,7 @@
 
 ## 2026-12-20
 
+* **0.12.1** declares FreeType as a direct Homebrew build dependency so the compiler can find `ft2build.h` when compiling `FcFreeType.c`.
 * **0.12.0** uses standard C `offsetof` for [handles](architecture/handles.md) on PHP 8.4–8.6. The Pest 5 suite checks the high bit of a charset word on both integer widths. Crash probes run separately.
 * **[Packaging](runbooks/build.md)** dispatches APT and Homebrew builds on version tags. Both package managers install the linked fontconfig library.
 

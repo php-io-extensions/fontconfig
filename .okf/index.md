@@ -4,7 +4,7 @@ okf_version: "0.2"
 
 # ext-fontconfig
 
-1:1 PHP bindings of fontconfig at the 2.15.0 API. Version 0.12.0. Linux and macOS.
+1:1 PHP bindings of fontconfig at the 2.15.0 API. Version 0.12.1. Linux and macOS.
 
 # API
 

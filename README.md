@@ -87,7 +87,7 @@ sudo apt install build-essential pkg-config libfontconfig-dev php8.4-dev
 
 # macOS: Xcode Command Line Tools, and Homebrew's PHP ships phpize and php-config
 xcode-select --install
-brew install pkgconf fontconfig php@8.4
+brew install pkgconf fontconfig freetype php@8.4
 ```
 
 ## Installation
@@ -150,7 +150,7 @@ $ php --ri fontconfig
 fontconfig
 
 fontconfig support => enabled
-Version => 0.12.0
+Version => 0.12.1
 fontconfig headers => 2.18.4
 fontconfig library => 2.18.4
 ```

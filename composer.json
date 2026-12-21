@@ -8,7 +8,7 @@
         "php-ext"
     ],
     "license": "MIT",
-    "version": "0.12.0",
+    "version": "0.12.1",
     "authors": [
         {
             "name": "Project Saturn Studios, LLC",
@@ -43,7 +43,8 @@
                 },
                 "brew": {
                     "build": [
-                        "fontconfig"
+                        "fontconfig",
+                        "freetype"
                     ]
                 }
             }
